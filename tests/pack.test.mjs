@@ -19,7 +19,7 @@ test("refuse les fichiers invalides", () => {
   fails(() => actor({ version: 2 }), "Error.Version");
   fails(() => actor({ name: " " }), "Error.Field");
   fails(() => actor({ kind: "autre" }), "Error.Field");
-  fails(() => pack({ type: "scene" }), "Error.Field");
+  fails(() => pack({ type: "autre" }), "Error.Field");
   fails(() => actor({ description: { toString: 1 } }), "Error.Field");
   fails(() => actor({ image: "https://exemple.fr/a.png" }), "Error.Image");
   fails(() => actor({ image: "data:image/svg+xml;base64,AAAA" }), "Error.Image");
@@ -33,6 +33,16 @@ test("lit un personnage et ignore les expressions inconnues", () => {
   assert.deepEqual(Object.keys(theater), ["neutral", "angry"]);
   assert.equal(image.extension, "png");
   assert.equal(token, null);
+});
+
+test("une scène demande une image, et une battlemap ses cases", () => {
+  const scene = (data) => pack({ type: "scene", kind: "battlemap", image: PNG, columns: 24, rows: 16, ...data });
+  assert.equal(scene({}).columns, 24);
+  assert.equal(scene({ kind: "illustration" }).columns, undefined);
+  fails(() => scene({ kind: "autre" }), "Error.Field");
+  fails(() => scene({ image: null }), "Error.Image");
+  fails(() => scene({ rows: undefined }), "Error.Field");
+  fails(() => scene({ columns: 5000 }), "Error.Field");
 });
 
 test("les textes ne deviennent jamais du HTML", () => {

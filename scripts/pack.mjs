@@ -82,6 +82,19 @@ export function parsePack(source) {
     }));
     return pack;
   }
+
+  if (raw.type === "scene") {
+    if (!["battlemap", "illustration"].includes(raw.kind)) throw new PackError("Error.Field", { field: "kind" });
+    if (!pack.image) throw new PackError("Error.Image", { field: "image" });
+    pack.kind = raw.kind;
+    if (raw.kind === "battlemap") {
+      for (const field of ["columns", "rows"]) {
+        pack[field] = integer(raw[field], field, 0);
+        if (pack[field] < 1 || pack[field] > 100) throw new PackError("Error.Field", { field });
+      }
+    }
+    return pack;
+  }
   throw new PackError("Error.Field", { field: "type" });
 }
 

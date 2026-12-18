@@ -19,7 +19,9 @@ async function start(file) {
     ui.notifications.info(localize("Importing", { name: pack.name }));
     const created = await importPack(pack);
     ui.notifications.info(localize("Done", { name: created.name }));
-    created.sheet.render({ force: true });
+    // Une scène s'affiche chez le MJ seulement : elle n'est pas activée pour les joueurs.
+    if (pack.type === "scene") await created.view();
+    else created.sheet.render({ force: true });
   } catch (error) {
     console.error(`${MODULE_ID} |`, error);
     ui.notifications.error(error instanceof PackError ? localize(error.key, error.data) : error.message, { permanent: true });
@@ -34,29 +36,29 @@ async function preview(pack) {
     urls.push(URL.createObjectURL(imageFile(image, name)));
     return urls.at(-1);
   };
-  const isActor = pack.type === "actor";
-  const details = isActor
-    ? []
-    : [
-        pack.category && { label: "Category", value: pack.category },
-        { label: "Quantity", value: pack.quantity },
-        pack.price.length && { label: "Price", value: pack.price.map((p) => `${p.amount} ${p.currency}`).join(", ") },
-        pack.armor && { label: "Armor", value: pack.armor },
-        pack.equipable && { label: "Equipable", value: localize("Yes") }
-      ].filter(Boolean);
+  const details = [
+    pack.columns && { label: "Grid", value: localize("GridSize", { columns: pack.columns, rows: pack.rows }) },
+    pack.category && { label: "Category", value: pack.category },
+    pack.type === "item" && { label: "Quantity", value: pack.quantity },
+    pack.price?.length && { label: "Price", value: pack.price.map((p) => `${p.amount} ${p.currency}`).join(", ") },
+    pack.armor && { label: "Armor", value: pack.armor },
+    pack.equipable && { label: "Equipable", value: localize("Yes") }
+  ].filter(Boolean);
+  const existing = { actor: game.actors, item: game.items, scene: game.scenes }[pack.type];
   const expressions = Object.entries(pack.theater ?? {});
 
   // DialogV2 n'accepte qu'un <div> sans attribut : la classe est dans le gabarit.
   const content = document.createElement("div");
   content.innerHTML = await foundry.applications.handlebars.renderTemplate(`modules/${MODULE_ID}/templates/preview.hbs`, {
     name: pack.name,
-    type: localize(isActor ? `Type.${pack.kind}` : "Type.item"),
+    type: localize(`Type.${pack.kind ?? pack.type}`),
+    wide: pack.type === "scene",
     description: pack.description,
     details,
     image: url(pack.image, "image"),
     token: url(pack.token, "token"),
     expressions: expressions.map(([id, image]) => ({ src: url(image, id), label: localize(`Expression.${id}`) })),
-    duplicate: (isActor ? game.actors : game.items).some((d) => d.name.toLowerCase() === pack.name.toLowerCase()),
+    duplicate: existing.some((d) => d.name.toLowerCase() === pack.name.toLowerCase()),
     noTheater: expressions.length > 0 && !theaterActive()
   });
   try {
@@ -90,3 +92,4 @@ function addButton(_app, element) {
 
 Hooks.on("renderActorDirectory", addButton);
 Hooks.on("renderItemDirectory", addButton);
+Hooks.on("renderSceneDirectory", addButton);

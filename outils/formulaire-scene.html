@@ -1,0 +1,25 @@
+<form class="elicit">
+  <div class="elicit-header" data-icon><span>Fiche de la scène</span></div>
+  <div class="elicit-body">
+    <div class="elicit-group">
+      <label class="elicit-question">Comment s'appelle la scène ?</label>
+      <textarea class="elicit-textarea" data-name="nom" rows="1" placeholder="Nom (obligatoire)"></textarea>
+    </div>
+    <div class="elicit-group">
+      <label class="elicit-question">Quel format ?</label>
+      <div class="elicit-pills" data-name="format" data-multi="false">
+        <button type="button" class="elicit-pill" data-value="battlemap">Battlemap (vue de dessus)</button>
+        <button type="button" class="elicit-pill" data-value="illustration">Illustration</button>
+      </div>
+    </div>
+    <div class="elicit-group">
+      <label class="elicit-question">À quoi ressemble-t-elle ? (description, exemple, ou les deux)</label>
+      <textarea class="elicit-textarea" data-name="description" placeholder="Décris le lieu, l'ambiance, les éléments importants"></textarea>
+      <textarea class="elicit-textarea" data-name="exemple" rows="1" placeholder="Chemin d'une image d'exemple sur le PC"></textarea>
+    </div>
+  </div>
+  <div class="elicit-footer">
+    <button type="button" class="elicit-skip">Annuler</button>
+    <button type="button" class="elicit-submit">Créer la scène</button>
+  </div>
+</form>

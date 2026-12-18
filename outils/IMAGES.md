@@ -16,6 +16,6 @@ Retire `-i reference.png` s'il n'y a pas de référence. Regarde chaque image et
 node D:/VibeDev/holysheet-AImport/outils/creer-fichier.mjs <dossier de travail>
 ```
 
-La commande vérifie la fiche, convertit les images en WebP et écrit `<nom>.holysheet.json` dans le dossier. Donne ce fichier à l'utilisateur (avec `SendUserFile` s'il existe, sinon son chemin complet), montre les images, et rappelle : dans Foundry, onglet Acteurs ou Objets, « Importer une création IA ».
+La commande vérifie la fiche, convertit les images en WebP et écrit `<nom>.holysheet.json` dans le dossier. Donne ce fichier à l'utilisateur (avec `SendUserFile` s'il existe, sinon son chemin complet), montre les images, et rappelle : dans Foundry, onglet Acteurs, Objets ou Scènes, « Importer une création IA ».
 
 Pour une retouche, refais seulement ce qui change et relance la commande. L'import crée toujours une nouvelle fiche : si l'ancienne version est déjà dans Foundry, dis à l'utilisateur de la supprimer.

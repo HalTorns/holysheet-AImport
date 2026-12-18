@@ -26,6 +26,13 @@ if (sheet.type === "actor") {
 
 const content = JSON.stringify(pack);
 const checked = parsePack(content);
+if (checked.columns) {
+  const { width, height } = await sharp(join(dir, "illustration.png")).metadata();
+  const stretch = (width * checked.rows) / (height * checked.columns);
+  if (Math.abs(stretch - 1) > 0.03) {
+    throw new Error(`Image de ${width}×${height} pour ${checked.columns}×${checked.rows} cases : les cases ne seraient pas carrées.`);
+  }
+}
 const target = join(dir, `${slugify(checked.name)}.holysheet.json`);
 writeFileSync(target, content);
 const images = [checked.image && "illustration", checked.token && "token", ...Object.keys(checked.theater ?? {})].filter(Boolean);

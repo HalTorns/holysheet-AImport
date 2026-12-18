@@ -9,6 +9,9 @@
 .hsa-head { display: flex; gap: 18px; align-items: flex-start; }
 .hsa-head > div { display: grid; flex: 1; gap: 10px; min-width: 0; }
 .hsa-image { width: 190px; max-height: 300px; border-radius: var(--hs-r-sm); background: var(--hs-bg-2); }
+.hsa-wide { flex-direction: column; }
+/* Hauteur fixe : la fenêtre se place avant que l'image soit chargée. */
+.hsa-wide .hsa-image { width: 100%; height: 320px; }
 .hsa-type { color: var(--hs-muted); }
 .hsa-description { max-height: 150px; overflow-y: auto; white-space: pre-line; }
 .hsa-preview dl { display: grid; grid-template-columns: max-content 1fr; gap: 4px 14px; }

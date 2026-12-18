@@ -2,8 +2,8 @@
   "id": "holysheet-aimport",
   "type": "module",
   "title": "HolySheet AImport",
-  "description": "Imports a character or an item prepared by an AI, images included, from a single file.",
-  "version": "0.1.0",
+  "description": "Imports a character, an item or a scene prepared by an AI, images included, from a single file.",
+  "version": "0.2.0",
   "authors": [{ "name": "Hal" }],
   "compatibility": { "minimum": "14", "verified": "14" },
   "relationships": {
