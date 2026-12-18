@@ -3,7 +3,7 @@
   "type": "module",
   "title": "HolySheet AImport",
   "description": "Imports a character or an item prepared by an AI, images included, from a single file.",
-  "version": "1.0.0",
+  "version": "0.1.0",
   "authors": [{ "name": "Hal" }],
   "compatibility": { "minimum": "14", "verified": "14" },
   "relationships": {
