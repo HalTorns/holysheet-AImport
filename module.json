@@ -1,0 +1,27 @@
+{
+  "id": "holysheet-aimport",
+  "type": "module",
+  "title": "HolySheet AImport",
+  "description": "Imports a character or an item prepared by an AI, images included, from a single file.",
+  "version": "1.0.0",
+  "authors": [{ "name": "Hal" }],
+  "compatibility": { "minimum": "14", "verified": "14" },
+  "relationships": {
+    "systems": [{ "id": "holysheet", "type": "system" }],
+    "recommends": [{ "id": "holysheet-theater", "type": "module" }]
+  },
+  "esmodules": ["scripts/main.mjs"],
+  "styles": ["styles/holysheet.css", "styles/aimport.css"],
+  "languages": [
+    { "lang": "fr", "name": "Français", "path": "lang/fr.json" },
+    { "lang": "en", "name": "English", "path": "lang/en.json" }
+  ],
+  "media": [],
+  "url": "https://github.com/HalTorns/holysheet-AImport",
+  "manifest": "https://github.com/HalTorns/holysheet-AImport/releases/latest/download/module.json",
+  "download": "https://github.com/HalTorns/holysheet-AImport/releases/latest/download/holysheet-aimport.zip",
+  "readme": "https://github.com/HalTorns/holysheet-AImport/blob/main/README.md",
+  "changelog": "https://github.com/HalTorns/holysheet-AImport/releases",
+  "bugs": "https://github.com/HalTorns/holysheet-AImport/issues",
+  "license": "LICENSE"
+}

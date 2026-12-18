@@ -1,0 +1,56 @@
+<form class="elicit">
+  <div class="elicit-header" data-icon><span>Fiche du personnage</span></div>
+  <div class="elicit-body">
+    <div class="elicit-group">
+      <label class="elicit-question">C'est un PNJ ou un PJ ?</label>
+      <div class="elicit-pills" data-name="type" data-multi="false">
+        <button type="button" class="elicit-pill" data-value="PNJ">PNJ</button>
+        <button type="button" class="elicit-pill" data-value="PJ">PJ</button>
+      </div>
+    </div>
+    <div class="elicit-group">
+      <label class="elicit-question">Comment s'appelle-t-il ?</label>
+      <textarea class="elicit-textarea" data-name="nom" rows="1" placeholder="Nom (obligatoire)"></textarea>
+    </div>
+    <div class="elicit-group">
+      <label class="elicit-question">Qui est-ce ? (facultatif)</label>
+      <textarea class="elicit-textarea" data-name="description" placeholder="Rôle, caractère, histoire"></textarea>
+    </div>
+    <div class="elicit-group">
+      <label class="elicit-question">Quelle illustration veux-tu ?</label>
+      <div class="elicit-pills" data-name="illustration" data-multi="false">
+        <button type="button" class="elicit-pill" data-value="à générer">À générer</button>
+        <button type="button" class="elicit-pill" data-value="mon image">Mon image</button>
+        <button type="button" class="elicit-pill" data-value="aucune">Aucune</button>
+      </div>
+      <textarea class="elicit-textarea" data-name="details_illustration" placeholder="Décris l'image à générer, ou colle le chemin de ton fichier"></textarea>
+    </div>
+    <div class="elicit-group">
+      <label class="elicit-question">Et pour le token ?</label>
+      <div class="elicit-pills" data-name="token" data-multi="false">
+        <button type="button" class="elicit-pill" data-value="rond" style="border-radius:12px; padding:14px 16px; display:flex; gap:12px; align-items:flex-start; text-align:left; min-width:180px; box-shadow:0 1px 2px rgba(0,0,0,0.04)"><i class="ti ti-user-circle" style="font-size:20px" aria-hidden="true"></i><span><span style="font-size:13px; font-weight:500">Rond</span><br><span style="font-size:11px; color:var(--text-muted)">Recadré sur le visage</span></span></button>
+        <button type="button" class="elicit-pill" data-value="vu de haut" style="border-radius:12px; padding:14px 16px; display:flex; gap:12px; align-items:flex-start; text-align:left; min-width:180px; box-shadow:0 1px 2px rgba(0,0,0,0.04)"><i class="ti ti-drone" style="font-size:20px" aria-hidden="true"></i><span><span style="font-size:13px; font-weight:500">Vu de haut</span><br><span style="font-size:11px; color:var(--text-muted)">Généré, plus immersif</span></span></button>
+        <button type="button" class="elicit-pill" data-value="mon image" data-other style="border-radius:12px; padding:14px 16px; display:flex; gap:12px; align-items:flex-start; text-align:left; min-width:180px; box-shadow:0 1px 2px rgba(0,0,0,0.04)"><i class="ti ti-photo" style="font-size:20px" aria-hidden="true"></i><span><span style="font-size:13px; font-weight:500">Mon image</span><br><span style="font-size:11px; color:var(--text-muted)">Un fichier de ce PC</span></span></button>
+        <button type="button" class="elicit-pill" data-value="aucun" style="border-radius:12px; padding:14px 16px; display:flex; gap:12px; align-items:flex-start; text-align:left; min-width:180px; box-shadow:0 1px 2px rgba(0,0,0,0.04)"><i class="ti ti-ban" style="font-size:20px" aria-hidden="true"></i><span><span style="font-size:13px; font-weight:500">Aucun</span><br><span style="font-size:11px; color:var(--text-muted)">Seulement la fiche</span></span></button>
+      </div>
+      <input type="text" class="elicit-other" data-for="token" placeholder="Chemin du fichier du token" hidden>
+    </div>
+    <div class="elicit-group">
+      <label class="elicit-question">Quelles expressions pour Theater ? (aucune = pas de version Theater)</label>
+      <div class="elicit-pills" data-name="theater" data-multi="true">
+        <button type="button" class="elicit-pill" data-value="neutral">Neutre</button>
+        <button type="button" class="elicit-pill" data-value="smiling">Souriant</button>
+        <button type="button" class="elicit-pill" data-value="sad">Triste</button>
+        <button type="button" class="elicit-pill" data-value="angry">Énervé</button>
+        <button type="button" class="elicit-pill" data-value="shocked">Choqué</button>
+        <button type="button" class="elicit-pill" data-value="scared">Effrayé</button>
+        <button type="button" class="elicit-pill" data-value="pensive">Pensif</button>
+        <button type="button" class="elicit-pill" data-value="asleep">Endormi</button>
+      </div>
+    </div>
+  </div>
+  <div class="elicit-footer">
+    <button type="button" class="elicit-skip">Annuler</button>
+    <button type="button" class="elicit-submit">Créer le personnage</button>
+  </div>
+</form>

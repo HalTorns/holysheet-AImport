@@ -1,0 +1,24 @@
+<div class="hsa-preview">
+<header class="hsa-head">
+  {{#if image}}<img class="hsa-image" src="{{image}}" alt="">{{/if}}
+  <div>
+    <p class="hsa-type">{{type}}</p>
+    <h2>{{name}}</h2>
+    {{#if description}}<p class="hsa-description">{{description}}</p>{{/if}}
+    {{#if details}}
+    <dl>{{#each details}}<dt>{{localize (concat "HSA.Detail." label)}}</dt><dd>{{value}}</dd>{{/each}}</dl>
+    {{/if}}
+    {{#if token}}
+    <figure class="hsa-token"><img src="{{token}}" alt=""><figcaption>{{localize "HSA.Token"}}</figcaption></figure>
+    {{/if}}
+  </div>
+</header>
+{{#if expressions}}
+<h3>Theater</h3>
+<div class="hsa-faces">
+  {{#each expressions}}<figure><img src="{{src}}" alt=""><figcaption>{{label}}</figcaption></figure>{{/each}}
+</div>
+{{/if}}
+{{#if duplicate}}<p class="hsa-warning"><i class="fa-solid fa-triangle-exclamation" inert></i> {{localize "HSA.Duplicate"}}</p>{{/if}}
+{{#if noTheater}}<p class="hsa-warning"><i class="fa-solid fa-triangle-exclamation" inert></i> {{localize "HSA.NoTheater"}}</p>{{/if}}
+</div>

@@ -1,0 +1,54 @@
+<form class="elicit">
+  <div class="elicit-header" data-icon><span>Fiche de l'objet</span></div>
+  <div class="elicit-body">
+    <div class="elicit-group">
+      <label class="elicit-question">Comment s'appelle l'objet ?</label>
+      <textarea class="elicit-textarea" data-name="nom" rows="1" placeholder="Nom (obligatoire)"></textarea>
+    </div>
+    <div class="elicit-group">
+      <label class="elicit-question">Quelle catégorie ?</label>
+      <div class="elicit-pills" data-name="categorie" data-multi="false">
+        <button type="button" class="elicit-pill" data-value="Armes">Arme</button>
+        <button type="button" class="elicit-pill" data-value="Armure">Armure</button>
+        <button type="button" class="elicit-pill" data-value="Bijou">Bijou</button>
+        <button type="button" class="elicit-pill" data-value="Consommable">Consommable</button>
+        <button type="button" class="elicit-pill" data-value="Potion">Potion</button>
+        <button type="button" class="elicit-pill" data-value="Documents">Document</button>
+        <button type="button" class="elicit-pill" data-value="Vetement">Vêtement</button>
+        <button type="button" class="elicit-pill" data-value="Divers">Divers</button>
+        <button type="button" class="elicit-pill" data-value="Autre" data-other>Autre</button>
+      </div>
+      <input type="text" class="elicit-other" data-for="categorie" placeholder="Laquelle ?" hidden>
+    </div>
+    <div class="elicit-group">
+      <label class="elicit-question">Que fait-il ? (facultatif)</label>
+      <textarea class="elicit-textarea" data-name="description" placeholder="Description, effets"></textarea>
+    </div>
+    <div class="elicit-group">
+      <label class="elicit-question">Combien, et à quel prix ? (facultatif)</label>
+      <textarea class="elicit-textarea" data-name="quantite" rows="1" placeholder="Quantité (1 par défaut)"></textarea>
+      <textarea class="elicit-textarea" data-name="prix" rows="1" placeholder="Prix, par exemple 2 Or 5 Argent"></textarea>
+    </div>
+    <div class="elicit-group">
+      <label class="elicit-question">Est-ce qu'on peut l'équiper ?</label>
+      <div class="elicit-pills" data-name="equipable" data-multi="false">
+        <button type="button" class="elicit-pill" data-value="oui">Oui</button>
+        <button type="button" class="elicit-pill" data-value="non">Non</button>
+      </div>
+      <textarea class="elicit-textarea" data-name="armure" rows="1" placeholder="Valeur d'armure, s'il en donne"></textarea>
+    </div>
+    <div class="elicit-group">
+      <label class="elicit-question">Quelle image veux-tu ?</label>
+      <div class="elicit-pills" data-name="image" data-multi="false">
+        <button type="button" class="elicit-pill" data-value="à générer">À générer</button>
+        <button type="button" class="elicit-pill" data-value="mon image">Mon image</button>
+        <button type="button" class="elicit-pill" data-value="aucune">Aucune</button>
+      </div>
+      <textarea class="elicit-textarea" data-name="details_image" placeholder="Décris l'image à générer, ou colle le chemin de ton fichier"></textarea>
+    </div>
+  </div>
+  <div class="elicit-footer">
+    <button type="button" class="elicit-skip">Annuler</button>
+    <button type="button" class="elicit-submit">Créer l'objet</button>
+  </div>
+</form>
